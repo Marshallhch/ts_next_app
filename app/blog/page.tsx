@@ -1,24 +1,13 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import prisma from '@/lib/db';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
-const BlogPage = () => {
-  const posts: any[] = [
-    {
-      id: 1,
-      slug: 'Learn-nextjs-basics',
-      title: 'Learn Next.js Basics',
-      content: `# Learn Next.js Basics
-        Next.js is a popular React framework that helps you build fast and SEO-frendly websites.
-        ## Why Use Next.js?
-        - Build-in routing system
-        - server-size rendering and static generation
-        - Great developer experience
-        ** Tip: Start with the App Router if you are building new projects.
-      `,
-    },
-  ];
+const BlogPage = async () => {
+  const posts = await prisma.blogPost.findMany({
+    orderBy: { createdAt: 'desc' },
+  });
 
   return (
     <main>
